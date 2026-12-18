@@ -1,0 +1,18 @@
+[submodule "libs/sqlite"]
+	path = libs/sqlite
+	url = https://github.com/sqlite/sqlite.git
+[submodule "libs/postgres"]
+	path = libs/postgres
+	url = https://github.com/postgres/postgres.git
+[submodule "libs/rocksdb"]
+	path = libs/rocksdb
+	url = https://github.com/facebook/rocksdb.git
+[submodule "libs/leveldb"]
+	path = libs/leveldb
+	url = https://github.com/google/leveldb.git
+[submodule "libs/duckdb"]
+	path = libs/duckdb
+	url = https://github.com/duckdb/duckdb.git
+[submodule "libs/lmdb"]
+	path = libs/lmdb
+	url = https://github.com/LMDB/lmdb.git
