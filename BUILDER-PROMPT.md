@@ -41,3 +41,25 @@ family, under the same pattern as blib and btk.
 6. **Stabilization gate.** Combining work in this repo follows the gate
    Robert set Dec 18: library/tooling (btk/blib) and language (blang)
    stabilize first.
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Toolchain
+Mostly CMake + Ninja (LevelDB, RocksDB, DuckDB); SQLite builds from its amalgamation (a single `sqlite3.c` compile, or its canonical Fossil build with Tcl for the full test suite); LMDB is a plain Makefile; PostgreSQL is Meson (or configure) and is the heavy pin.
+
+## Build order (against the pinned references)
+1. `libs/sqlite` amalgamation first (everything compares against it). 2. `libs/lmdb` (`make` in libraries/liblmdb). 3. `libs/leveldb` (CMake). 4. `libs/rocksdb` (CMake, links system compression — the bobzip line). 5. `libs/duckdb` (CMake; its amalgamation is the quick verification path). 6. `libs/postgres` last (Meson setup + ninja).
+
+## Entry points
+Per library in-tree defaults as above; PostgreSQL: `meson setup build && ninja -C build` then `meson test` for its regression suite (in a scratch cluster, never a system one).
+
+## Verification a builder runs first
+1. Pin audit against .gitmodules and registry §8. 2. Each engine's own tests green (SQLite's TCL suite is the long one — run the amalgamation quick-test at minimum and say so). 3. A common CRUD + transaction harness run against every engine with identical operations, results compared — engines may differ in SQL surface, never in the recorded outcome of the shared subset.
+
+**Standing constraints on any future build:** the pinned references are
+read-only inputs — never edit inside a submodule; all combined code lands in
+this repo's own tree. Licences are load-bearing: record provenance per
+component before absorbing anything. Any failure stops and is reported;
+nothing is claimed built on the strength of a command merely having run —
+verification output is the evidence.
